@@ -1,0 +1,430 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  /* Offline-safe font stacks: production builds never depend on Google Fonts. */
+  --font-inter: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-merriweather: Merriweather, Georgia, "Times New Roman", serif;
+  /* Warm, women-centred medical palette */
+  --background: oklch(0.995 0.004 65);
+  --foreground: oklch(0.24 0.025 245);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.025 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.025 245);
+  /* Soft apricot is the primary action colour */
+  --primary: oklch(0.79 0.105 47);
+  --primary-foreground: oklch(0.24 0.035 35);
+  /* Medical blue provides authority and contrast */
+  --secondary: oklch(0.94 0.025 235);
+  --secondary-foreground: oklch(0.35 0.105 242);
+  --muted: oklch(0.97 0.018 60);
+  --muted-foreground: oklch(0.43 0.03 245);
+  --accent: oklch(0.9 0.065 48);
+  --accent-foreground: oklch(0.3 0.04 35);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.018 55);
+  --input: oklch(0.9 0.018 55);
+  --ring: oklch(0.7 0.1 47);
+  --chart-1: oklch(0.79 0.105 47);
+  --chart-2: oklch(0.45 0.13 242);
+  --chart-3: oklch(0.88 0.07 50);
+  --chart-4: oklch(0.66 0.08 235);
+  --chart-5: oklch(0.95 0.025 55);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.32 0.12 240);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.55 0.14 200);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.42 0.12 240);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.42 0.12 240);
+  --sidebar-ring: oklch(0.55 0.14 200);
+
+  /* Custom medical tokens */
+  --brand-navy: oklch(0.34 0.105 242);
+  --brand-blue: oklch(0.49 0.13 238);
+  --brand-peach: oklch(0.79 0.105 47);
+  --brand-peach-soft: oklch(0.95 0.04 55);
+  --brand-cream: oklch(0.985 0.014 62);
+  --brand-surface: oklch(0.975 0.018 58);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.65 0.12 240);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.55 0.14 200);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.65 0.12 240);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2 {
+    @apply font-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .page-title {
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+}
+
+/* ============ Scroll Reveal Animations ============ */
+@keyframes v0-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v0-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes v0-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes v0-clip-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+/* Base reveal state — hidden until in view */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal.is-visible {
+  animation: v0-fade-up 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-fade.is-visible {
+  animation: v0-fade-in 0.72s ease-out forwards;
+}
+
+.reveal-scale {
+  transform: scale(0.965);
+}
+
+.reveal-scale.is-visible {
+  animation: v0-scale-in 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-clip {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(14px);
+}
+
+.reveal-clip.is-visible {
+  animation: v0-clip-reveal 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Stagger delays for sequential children */
+.reveal-d1.is-visible { animation-delay: 0.07s; }
+.reveal-d2.is-visible { animation-delay: 0.14s; }
+.reveal-d3.is-visible { animation-delay: 0.21s; }
+.reveal-d4.is-visible { animation-delay: 0.28s; }
+.reveal-d5.is-visible { animation-delay: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-clip {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* WhatsApp service button: layered motion keeps the entrance, idle float and hover independent. */
+@keyframes whatsapp-fab-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(30px, 34px, 0) scale(0.72);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(-3px, -4px, 0) scale(1.045);
+  }
+  82% {
+    transform: translate3d(1px, 1px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes whatsapp-fab-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes whatsapp-fab-ring {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  74%, 100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes whatsapp-fab-wave {
+  0%, 70%, 100% { transform: rotate(0deg) scale(1); }
+  75% { transform: rotate(-14deg) scale(1.08); }
+  79% { transform: rotate(12deg) scale(1.08); }
+  83% { transform: rotate(-8deg) scale(1.05); }
+  87% { transform: rotate(5deg) scale(1.02); }
+  91% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes whatsapp-fab-sheen {
+  0%, 63% {
+    opacity: 0;
+    transform: translateX(0) rotate(16deg);
+  }
+  69% { opacity: 0.75; }
+  86%, 100% {
+    opacity: 0;
+    transform: translateX(510%) rotate(16deg);
+  }
+}
+
+@keyframes whatsapp-fab-status {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.62); }
+  55% { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
+}
+
+.whatsapp-fab-enter {
+  animation: whatsapp-fab-enter 780ms cubic-bezier(0.2, 0.9, 0.22, 1.15) 320ms both;
+}
+
+.whatsapp-fab-float {
+  animation: whatsapp-fab-float 4.2s ease-in-out 1.2s infinite;
+}
+
+.whatsapp-fab-ring {
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(37, 211, 102, 0.58);
+  border-radius: 9999px;
+  animation: whatsapp-fab-ring 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.whatsapp-fab-ring-two {
+  animation-delay: 1.6s;
+}
+
+.whatsapp-fab-icon {
+  transform-origin: 50% 68%;
+  animation: whatsapp-fab-wave 4.8s ease-in-out 1.4s infinite;
+}
+
+.whatsapp-fab-sheen {
+  animation: whatsapp-fab-sheen 5.8s ease-in-out 1.8s infinite;
+}
+
+.whatsapp-fab-status {
+  animation: whatsapp-fab-status 2.1s ease-out infinite;
+}
+
+.whatsapp-fab:hover .whatsapp-fab-icon {
+  animation: none;
+  transform: rotate(-8deg) scale(1.08);
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-fab-enter,
+  .whatsapp-fab-float,
+  .whatsapp-fab-ring,
+  .whatsapp-fab-icon,
+  .whatsapp-fab-sheen,
+  .whatsapp-fab-status {
+    animation: none !important;
+  }
+
+  .whatsapp-fab-enter {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============ Decorative utilities ============ */
+/* Subtle animated sheen for accent lines */
+@keyframes v0-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.accent-line.is-visible {
+  animation: v0-line-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left;
+}
+
+/* Floating drift for hero decorative elements */
+@keyframes v0-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: v0-float 6s ease-in-out infinite;
+}
+
+@keyframes v0-float-delayed {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.animate-float-delayed {
+  animation: v0-float-delayed 7s ease-in-out infinite 1s;
+}
+
+/* ============ Direction-aware navbar motion ============ */
+.navbar-motion {
+  backface-visibility: hidden;
+  will-change: transform;
+  transition-property: transform, box-shadow;
+}
+
+.navbar-visible {
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition-duration: 520ms, 300ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease;
+}
+
+.navbar-hidden {
+  pointer-events: none;
+  transform: translate3d(0, -100%, 0);
+  transition-duration: 400ms, 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.7, 0.2), ease;
+}
