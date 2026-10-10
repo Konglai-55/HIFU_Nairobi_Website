@@ -9,31 +9,37 @@ const doctors = [
     name: 'Dr. James Amenge',
     qualification: 'MBChB, MMed (Obs & Gyn)',
     bio: 'Dr. James Amenge is a Kenyan obstetrician and gynecologist, currently serving as a consultant at Kenyatta National Hospital and honorary lecturer at the University of Nairobi. He leads units in critical care and labor ward management, and has co-authored multiple research studies and publications in women’s health. With experience in clinical mentorship, surgical care, and maternal health advocacy, he remains actively involved in national research trials and medical education. He has also trained as a HIFU specialist in China.',
-    image: '/images/doctors/dr-james-amenge.jpg',
+    image: assetUrl('/images/doctors/dr-james-amenge.jpg'),
   },
   {
     name: 'Dr. Maina Ngoigo',
     qualification: 'MBChB, MMed (Obs & Gyn)',
     bio: 'Dr. Maina Ngoigo is an obstetrician and gynecologist and a HIFU specialist with a special interest in Sexual and Reproductive Health and Rights (SRHR). He is passionate and committed to advancing equitable reproductive health services for all women, making care accessible and affordable through technology-based approaches such as HIFU.',
-    image: '/images/doctors/dr-maina-ngoigo-2026.jpg',
+    image: assetUrl('/images/doctors/dr-maina-ngoigo-2026.jpg'),
   },
   {
     name: 'Dr. Evelyn Ndinda',
     qualification: 'MBChB, MMed (Obs & Gyn)',
     bio: 'Dr. Evelyn Ndinda Muthoka is a graduate of the University of Nairobi School of Medicine with a master’s degree in Obstetrics and Gynecology. She has been actively involved in reproductive health for more than 10 years and is an ambassador for safe motherhood and a positive pregnancy experience. She has also trained as a HIFU specialist. She is passionate about fertility and menopause and desires to increase health education in these areas.',
-    image: '/images/doctors/dr-evelyn-ndinda.png',
+    image: assetUrl('/images/doctors/dr-evelyn-ndinda.png'),
   },
   {
     name: 'Dr. Wang Chao',
     qualification: 'MBBS, M.D. of Medicine',
     bio: 'Dr. Wang, originating from Chongqing, China—the birthplace of Haifu technology—is a distinguished HIFU Senior Specialist with extensive experience in non-invasive therapeutic ultrasound. He has personally performed and assisted in over 3,000 cases. Now in Nairobi, Dr. Wang focuses on coaching and training doctors in advanced HIFU techniques, ensuring top-tier patient care and medical excellence.',
-    image: '/images/doctors/dr-wang-chao.png',
+    image: assetUrl('/images/doctors/dr-wang-chao.png'),
   },
   {
     name: 'Dr. Mugambi Jackline',
     qualification: 'MBChB, MMed (Obs & Gyn)',
     bio: 'I’m Dr. Mugambi Jackline Wanjiku, a board-certified obstetrician, gynecologist, and HIFU specialist with a passion for advancing women’s health through cutting-edge technology and compassionate care. My journey into women’s health began with a simple observation: women carry their health burdens silently, whether it’s period pain dismissed as “normal” or fertility struggles that are not openly discussed. Obstetrics and gynecology offered me not just the science and precision I love, but the human connection I value most. Each patient I meet is a reminder of why I chose this field—to advocate, educate, and care deeply. My goal is to walk beside you, not just as a doctor, but as a trusted partner in your health journey.',
-    image: '/images/doctors/dr-mugambi-jackline.jpg',
+    image: assetUrl('/images/doctors/dr-mugambi-jackline.jpg'),
+  },
+  {
+    name: 'Dr. Bai Zhenyu',
+    qualification: 'Intermediate HIFU Ablation Physician',
+    bio: 'Dr. Bai Zhenyu is an intermediate HIFU ablation physician and a graduate of Chongqing Medical University. He began practising High-Intensity Focused Ultrasound (HIFU) tumour ablation in 2019 and has performed more than 5,000 ultrasound ablation treatments for benign and malignant conditions. His expertise includes benign gynaecological conditions such as uterine fibroids, adenomyosis, caesarean scar pregnancy and abdominal wall endometriosis, as well as breast fibroadenomas, benign prostatic hyperplasia (BPH), and malignancies including liver, pancreatic and prostate cancer. He has particular expertise in ultrasound ablation for BPH. He has provided clinical technical guidance and training in ultrasound ablation at the National Engineering Research Center for Ultrasound Medicine, Chongqing Haifu Hospital, the First Affiliated Hospital of Chongqing Medical University, Suining Central Hospital, the Three Gorges Hospital Affiliated to Chongqing University, Zigong Fourth People’s Hospital and the Third Xiangya Hospital of Central South University. He currently provides technical support and clinical training at the Nairobi HIFU Centre in Kenya.',
+    image: '/images/doctors/dr-bai-zhenyu.jpg',
   },
 ] satisfies DoctorProfile[]
 

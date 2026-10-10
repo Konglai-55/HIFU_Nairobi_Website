@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
-import { assetUrl } from '@/lib/assets'
 
 export type DoctorProfile = {
   name: string
@@ -27,7 +26,7 @@ export default function DoctorProfileCard({ doctor, priority = false }: DoctorPr
       <div className="grid md:grid-cols-[minmax(17rem,0.78fr)_minmax(0,1.22fr)]">
         <div className="relative min-h-[22rem] overflow-hidden bg-[var(--brand-cream)] sm:min-h-[25rem] md:min-h-[29rem]">
           <Image
-            src={assetUrl(doctor.image)}
+            src={doctor.image}
             alt={`Portrait of ${doctor.name}`}
             fill
             priority={priority}
@@ -47,7 +46,7 @@ export default function DoctorProfileCard({ doctor, priority = false }: DoctorPr
           <div className="relative mt-6 pr-14 md:pr-16">
             <div
               id={profileId}
-              className={`overflow-hidden transition-[max-height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${expanded ? 'max-h-[48rem]' : 'max-h-24 md:group-hover:max-h-[48rem] md:group-focus-within:max-h-[48rem]'}`}
+              className={`overflow-hidden ${expanded ? 'max-h-none' : 'max-h-24 md:group-hover:max-h-none md:group-focus-within:max-h-none'}`}
             >
               <p className="text-base leading-7 text-muted-foreground">{doctor.bio}</p>
             </div>
