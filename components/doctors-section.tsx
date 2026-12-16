@@ -9,13 +9,13 @@ const doctors = [
     name: 'Dr. James Amenge',
     qualification: 'MBChB, MMed (Obs & Gyn)',
     bio: 'Dr. James Amenge is a Kenyan obstetrician and gynecologist, currently serving as a consultant at Kenyatta National Hospital and honorary lecturer at the University of Nairobi. He leads units in critical care and labor ward management, and has co-authored multiple research studies and publications in women’s health. With experience in clinical mentorship, surgical care, and maternal health advocacy, he remains actively involved in national research trials and medical education. He has also trained as a HIFU specialist in China.',
-    image: assetUrl('/images/doctors/dr-james-amenge.jpg'),
+    image: assetUrl('/images/doctors/dr-maina-ngoigo-2026.jpg'),
   },
   {
     name: 'Dr. Maina Ngoigo',
     qualification: 'MBChB, MMed (Obs & Gyn)',
     bio: 'Dr. Maina Ngoigo is an obstetrician and gynecologist and a HIFU specialist with a special interest in Sexual and Reproductive Health and Rights (SRHR). He is passionate and committed to advancing equitable reproductive health services for all women, making care accessible and affordable through technology-based approaches such as HIFU.',
-    image: assetUrl('/images/doctors/dr-maina-ngoigo-2026.jpg'),
+    image: assetUrl('/images/doctors/dr-james-amenge.jpg'),
   },
   {
     name: 'Dr. Evelyn Ndinda',
