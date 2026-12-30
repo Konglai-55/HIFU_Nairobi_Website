@@ -100,7 +100,7 @@ const faqs: Faq[] = [
   },
   {
     question: 'What conditions can the HIFU system treat?',
-    answer: <p>HIFU technology can be used to treat selected benign and malignant solid tumours, including uterine fibroids, adenomyosis, liver tumours, pancreatic cancer, kidney tumours, bone tumours and breast tumours. At HIFU Nairobi, our current clinical focus is non-invasive treatment for uterine fibroids and adenomyosis.</p>,
+    answer: <p>HIFU technology can be used to treat selected benign and malignant solid tumours, including uterine fibroids, adenomyosis, liver tumours, pancreatic cancer, kidney tumours, bone tumours and breast tumours. At Nairobi HIFU Treatment Centre, our current clinical focus is non-invasive treatment for uterine fibroids and adenomyosis.</p>,
   },
   {
     question: 'Is the HIFU system reliable, safe and effective?',
@@ -140,7 +140,8 @@ const faqs: Faq[] = [
 ]
 
 export const metadata: Metadata = {
-  title: 'HIFU FAQs | HIFU Nairobi',
+  alternates: { canonical: '/faqs' },
+  title: 'HIFU FAQs',
   description: 'Clear answers about HIFU treatment for fibroids and adenomyosis, plus CZF focused ultrasound, safety, recovery and suitability.',
 }
 

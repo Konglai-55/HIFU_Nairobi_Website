@@ -5,10 +5,12 @@ import Navbar from '@/components/navbar'
 import Reveal from '@/components/reveal'
 import SiteFooter from '@/components/site-footer'
 import PageIntro from '@/components/page-intro'
+import { STREET_ADDRESS, MAP_EMBED, MAP_URL } from '@/lib/contact'
 import { assetUrl } from '@/lib/assets'
 
 export const metadata: Metadata = {
-  title: 'About Us | HIFU Nairobi',
+  alternates: { canonical: '/about' },
+  title: 'About Us',
   description: 'Learn about Nairobi HIFU Treatment Centre, our story, and the values guiding our non-invasive care for uterine fibroids and adenomyosis.',
 }
 
@@ -116,6 +118,23 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section id="location" aria-labelledby="location-title" className="mx-auto grid scroll-mt-20 max-w-7xl items-center gap-8 border-b border-border px-5 py-16 md:px-6 md:py-20 lg:grid-cols-[2fr_3fr] lg:gap-14">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--brand-blue)]">Our location</p>
+          <h2 id="location-title" className="mt-4 font-serif text-3xl font-bold text-[var(--brand-navy)] md:text-4xl">Find us in Nairobi</h2>
+          <address className="mt-6 text-balance text-lg not-italic leading-8 text-[var(--brand-navy)]">
+            {STREET_ADDRESS}<br />Nairobi, Kenya
+          </address>
+          <p className="mt-3 leading-7 text-muted-foreground">Landmark Plaza is opposite The Nairobi Hospital. You’ll find our centre on the first floor.</p>
+          <a href={MAP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-bold text-[var(--brand-blue)] underline underline-offset-4">
+            Open in Google Maps <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <iframe title="Map of Landmark Plaza on Argwings Kodhek Road in Nairobi" src={MAP_EMBED}
+          loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
+          className="h-72 w-full rounded-2xl border border-border bg-muted md:h-96" />
       </section>
 
       <section className="bg-background py-16 md:py-20">

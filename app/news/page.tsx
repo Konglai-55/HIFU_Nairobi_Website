@@ -5,9 +5,10 @@ import SiteFooter from '@/components/site-footer'
 import PageIntro from '@/components/page-intro'
 
 export const metadata: Metadata = {
-  title: 'News & Insights | HIFU Nairobi',
+  alternates: { canonical: '/news' },
+  title: 'News & Insights',
   description:
-    'Read HIFU Nairobi updates, women’s health education, patient guidance and medical innovation stories.',
+    'Read Nairobi HIFU Treatment Centre updates, women’s health education, patient guidance and medical innovation stories.',
 }
 
 export default function NewsPage() {

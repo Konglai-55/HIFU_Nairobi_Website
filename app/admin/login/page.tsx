@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
               <Activity className="size-5" aria-hidden />
             </span>
             <div>
-              <p className="font-serif text-lg font-bold text-[#102d52]">HIFU Nairobi</p>
+              <p className="font-serif text-lg font-bold text-[#102d52]">Nairobi HIFU Treatment Centre</p>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Care operations</p>
             </div>
           </div>

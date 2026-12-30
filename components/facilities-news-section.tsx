@@ -3,10 +3,22 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, CalendarDays, Play, UserRound } from 'lucide-react'
-import { newsArticles } from '@/lib/news'
+import { newsArticles, newsDate, type NewsArticle } from '@/lib/news'
 import Reveal from './reveal'
 import SectionHeading from './section-heading'
 import { assetUrl } from '@/lib/assets'
+
+function newsLink(article: NewsArticle) {
+  if (article.kind === 'external' && article.externalUrl) {
+    return { href: article.externalUrl, target: '_blank', rel: 'noreferrer' }
+  }
+  return { href: `/news/${article.slug}` }
+}
+
+function action(article: NewsArticle) {
+  if (article.kind === 'external') return `Read on ${article.author}`
+  return article.kind === 'video' ? 'Watch video' : 'Read the full article'
+}
 
 export default function FacilitiesNewsSection() {
   const featured = newsArticles[0]
@@ -25,7 +37,7 @@ export default function FacilitiesNewsSection() {
 
         <Reveal as="article" variant="scale">
           <Link
-            href={`/news/${featured.slug}`}
+            {...newsLink(featured)}
             className="group grid overflow-hidden rounded-[1.75rem] border border-border/70 bg-card shadow-[0_16px_48px_rgba(43,76,113,0.1)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(43,76,113,0.16)] lg:grid-cols-[1.08fr_0.92fr]"
           >
             <div className="relative min-h-[320px] overflow-hidden lg:min-h-[510px]">
@@ -46,7 +58,7 @@ export default function FacilitiesNewsSection() {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-2">
                   <CalendarDays className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
-                  {featured.date}
+                  <time dateTime={featured.date}>{newsDate(featured)}</time>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <UserRound className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
@@ -62,7 +74,7 @@ export default function FacilitiesNewsSection() {
               </p>
 
               <span className="mt-9 inline-flex items-center gap-3 self-start border-b-2 border-[var(--brand-peach)] pb-1 text-sm font-bold text-[var(--brand-blue)]">
-                Read the full article
+                {action(featured)}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </span>
             </div>
@@ -72,11 +84,6 @@ export default function FacilitiesNewsSection() {
         {moreArticles.length > 0 && (
           <div className="mt-7 grid gap-7 md:grid-cols-2">
             {moreArticles.map((article, index) => {
-              const external = article.kind === 'external'
-              const href = external && article.externalUrl
-                ? article.externalUrl
-                : `/news/${article.slug}`
-
               return (
                 <Reveal
                   key={article.slug}
@@ -84,9 +91,7 @@ export default function FacilitiesNewsSection() {
                   delay={((index % 4) + 1) as 1 | 2 | 3 | 4}
                 >
                   <Link
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noreferrer' : undefined}
+                    {...newsLink(article)}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[0_12px_38px_rgba(43,76,113,0.08)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(43,76,113,0.14)]"
                   >
                     <div className="relative aspect-video overflow-hidden bg-[var(--brand-navy)]">
@@ -113,12 +118,10 @@ export default function FacilitiesNewsSection() {
 
                     <div className="flex flex-1 flex-col p-7 md:p-8">
                       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                        {article.date && (
-                          <span className="inline-flex items-center gap-2">
-                            <CalendarDays className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
-                            {article.date}
-                          </span>
-                        )}
+                        <span className="inline-flex items-center gap-2">
+                          <CalendarDays className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
+                          <time dateTime={article.date}>{newsDate(article)}</time>
+                        </span>
                         <span className="inline-flex items-center gap-2">
                           <UserRound className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
                           {article.author}
@@ -131,7 +134,7 @@ export default function FacilitiesNewsSection() {
                         {article.excerpt}
                       </p>
                       <span className="mt-7 inline-flex items-center gap-2 self-start text-sm font-bold text-[var(--brand-blue)]">
-                        {external ? 'Read on Kenya Newspost' : 'Watch video'}
+                        {action(article)}
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                       </span>
                     </div>

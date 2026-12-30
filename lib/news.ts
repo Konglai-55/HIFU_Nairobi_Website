@@ -10,7 +10,8 @@ export type NewsArticle = {
   title: string
   excerpt: string
   author: string
-  date?: string
+  date: string
+  archived?: boolean
   category: string
   image: string
   imageAlt: string
@@ -21,7 +22,7 @@ export type NewsArticle = {
   sourceLabel?: string
 }
 
-export const newsArticles: NewsArticle[] = [
+const articles: NewsArticle[] = [
   {
     kind: 'article',
     slug: 'how-non-invasive-ultrasound-technology-offers-new-hope-for-women-with-fibroids',
@@ -29,7 +30,7 @@ export const newsArticles: NewsArticle[] = [
     excerpt:
       'A revolutionary shift in fibroid treatment is gaining momentum as High-Intensity Focused Ultrasound offers women a non-invasive alternative to traditional surgery.',
     author: 'Dennis Muritu',
-    date: 'July 1, 2025',
+    date: '2025-07-01',
     category: 'Medical Innovation',
     image: '/news/non-invasive-ultrasound-tech-03.jpg',
     imageAlt:
@@ -152,7 +153,7 @@ export const newsArticles: NewsArticle[] = [
     excerpt:
       'Watch this Family Health feature exploring uterine fibroids and HIFU as a non-invasive treatment option for women.',
     author: 'Family Media',
-    date: 'June 29, 2025',
+    date: '2025-06-29',
     category: 'Video',
     image: '/news/family-health-fibroids-hifu.jpg',
     imageAlt: 'Family Health video about fibroids and HIFU treatment',
@@ -169,7 +170,7 @@ export const newsArticles: NewsArticle[] = [
     excerpt:
       'Kenya Newspost reports on the growing adoption of High-Intensity Focused Ultrasound as an incision-free alternative for women seeking treatment for uterine fibroids.',
     author: 'Kenya Newspost',
-    date: 'July 21, 2025',
+    date: '2025-08-01',
     category: 'Media Coverage',
     image: '/news/revolutionary-fibroid-treatment-kenya-newspost.png',
     imageAlt: 'Kenya Newspost coverage of HIFU fibroid treatment in Kenya',
@@ -183,8 +184,9 @@ export const newsArticles: NewsArticle[] = [
     slug: 'hifu-medical-service-citizen-tv',
     title: 'HIFU Medical Service – Citizen TV',
     excerpt:
-      'Too many women suffer in silence. This Citizen TV feature shines a light on fibroids and how Nairobi HIFU Medical Service is offering a safer and effective solution.',
+      'Citizen TV Kenya follows one woman’s experience with fibroids and visits Nairobi HIFU Treatment Centre to explore focused ultrasound treatment.',
     author: 'Citizen TV Kenya',
+    date: '2025-06-08',
     category: 'Video',
     image: '/news/hifu-medical-service-citizen-tv.jpg',
     imageAlt: 'Citizen TV feature about HIFU Medical Service and fibroid treatment',
@@ -200,7 +202,7 @@ export const newsArticles: NewsArticle[] = [
     excerpt:
       'By offering the potential to treat fibroids without incisions, HIFU promises reduced recovery time and minimised surgical complications.',
     author: 'Magdalene Saya',
-    date: 'May 21, 2025',
+    date: '2025-05-21',
     category: 'Women’s Health',
     image: '/news/non-invasive-ultrasound-tech-02.jpg',
     imageAlt:
@@ -300,7 +302,10 @@ export const newsArticles: NewsArticle[] = [
     title: 'HIFU Showcased at Major Medical Conferences',
     excerpt:
       'HIFU has taken an active role in major women’s health and gynaecology conferences, sharing clinical insight into non-invasive treatment and emerging applications.',
-    author: 'HIFU Nairobi',
+    author: 'Nairobi HIFU Treatment Centre',
+    // First recorded in the site archive. The original publication date is unknown.
+    date: '2026-09-23',
+    archived: true,
     category: 'Events & Conferences',
     image: '/news/hifu-medical-conferences.svg',
     imageAlt: 'HIFU at medical conferences 2023 to 2025',
@@ -316,11 +321,19 @@ export const newsArticles: NewsArticle[] = [
       },
       {
         type: 'paragraph',
-        text: 'This year, we are hosting a dedicated session to explore innovative applications of HIFU technology, showcase clinical outcomes and engage with industry experts on the latest advancements.',
+        text: 'These sessions give clinicians a chance to discuss new applications of HIFU and share their experiences of patient care.',
       },
     ],
   },
 ]
+
+export const newsArticles = articles.sort((a, b) => b.date.localeCompare(a.date))
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
+
+export function newsDate(article: NewsArticle) {
+  return (article.archived ? 'Archived ' : '') + dateFormat.format(new Date(article.date))
+}
 
 export function getNewsArticle(slug: string) {
   return newsArticles.find((article) => article.slug === slug)

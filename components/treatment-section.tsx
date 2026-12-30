@@ -34,7 +34,7 @@ const steps = [
       'The HIFU ablation is non-invasive with no surgical cuts, meaning zero blood loss. The procedure is performed under conscious sedation, allowing you to remain comfortable while maintaining continuous communication with the medical team throughout. As a day-case procedure, you can safely return home the same day and resume your daily routine right away.',
     points: ['No surgical cuts or blood loss', 'Conscious sedation & communication', 'Same-day return home'],
     image: '/images/hifu/hifu-system-room.jpg',
-    alt: 'Advanced HIFU treatment system at HIFU Nairobi',
+    alt: 'Advanced HIFU treatment system at Nairobi HIFU Treatment Centre',
   },
   {
     step: '04',
@@ -127,7 +127,7 @@ export default function TreatmentSection() {
           <div className="relative min-h-[400px] overflow-hidden rounded-2xl bg-[var(--brand-surface)] shadow-[0_18px_45px_rgba(43,76,113,0.1)]">
             <Image
               src={assetUrl('/news/non-invasive-ultrasound-tech-03.jpg')}
-              alt="HIFU Nairobi specialist explaining the treatment system in a private clinical room"
+              alt="Nairobi HIFU Treatment Centre specialist explaining the treatment system in a private clinical room"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"

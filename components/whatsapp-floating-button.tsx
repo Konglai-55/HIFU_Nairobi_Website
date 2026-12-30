@@ -19,7 +19,7 @@ export default function WhatsAppFloatingButton() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="Chat with HIFU Nairobi on WhatsApp"
+          aria-label="Chat with Nairobi HIFU Treatment Centre on WhatsApp"
           className="whatsapp-fab group relative isolate inline-flex min-h-14 items-center gap-3 overflow-hidden rounded-full border border-white/35 bg-[linear-gradient(135deg,#2cdd71_0%,#19b95a_56%,#109447_100%)] p-2 text-white shadow-[0_14px_36px_rgba(14,105,53,0.32),inset_0_1px_0_rgba(255,255,255,0.28)] transition-[transform,box-shadow,filter] duration-300 ease-out hover:-translate-y-1 hover:scale-[1.025] hover:brightness-[1.04] hover:shadow-[0_20px_48px_rgba(14,105,53,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:min-h-16 sm:gap-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-4"
         >
           <span className="whatsapp-fab-sheen pointer-events-none absolute -inset-y-8 -left-1/2 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.42),transparent)]" aria-hidden />

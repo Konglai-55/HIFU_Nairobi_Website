@@ -66,8 +66,8 @@ export default function Navbar() {
     <header onFocusCapture={() => setNavVisible(true)} className={`navbar-motion sticky top-0 z-50 isolate w-full border-b border-white/10 bg-[linear-gradient(105deg,rgba(16,53,94,0.98)_0%,rgba(29,102,148,0.97)_52%,rgba(18,58,103,0.98)_100%)] backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-0 after:bottom-[-1px] after:h-px after:bg-[linear-gradient(90deg,rgba(255,255,255,0.08),rgba(238,177,148,0.85),rgba(255,255,255,0.08))] ${navVisible ? 'navbar-visible' : 'navbar-hidden'} ${scrolled ? 'shadow-[0_12px_34px_rgba(12,43,78,0.28)]' : 'shadow-[0_7px_24px_rgba(12,43,78,0.18)]'}`}>
       <nav aria-label="Main navigation">
         <div className="mx-auto flex min-h-[78px] max-w-7xl items-center gap-6 px-5 md:px-6">
-          <Link href="/" aria-label="HIFU Nairobi home" className="mr-auto shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-peach)]">
-          <Image src={assetUrl('/brand/hifu-nairobi-logo.png')} alt="HIFU Nairobi" width={154} height={61} className="h-auto w-[138px] object-contain xl:w-[150px]" priority />
+          <Link href="/" aria-label="Nairobi HIFU Treatment Centre home" className="mr-auto shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-peach)]">
+          <Image src={assetUrl('/brand/hifu-nairobi-logo.png')} alt="Nairobi HIFU Treatment Centre" width={154} height={61} className="h-auto w-[138px] object-contain xl:w-[150px]" priority />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">

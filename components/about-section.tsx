@@ -22,7 +22,7 @@ export default function AboutSection() {
           </Reveal>
 
           <div>
-            <Reveal><p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--brand-blue)]">About HIFU Nairobi</p></Reveal>
+            <Reveal><p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--brand-blue)]">About Nairobi HIFU Treatment Centre</p></Reveal>
             <Reveal delay={1}><h2 className="mt-4 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-[-0.025em] text-[var(--brand-navy)] md:text-5xl">Medical innovation should feel human.</h2></Reveal>
             <Reveal delay={2}><p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">We created a place where women can explore an advanced alternative to surgery without feeling rushed, reduced to a diagnosis, or left alone with difficult decisions. Our work combines focused ultrasound technology with a deeply personal standard of care.</p></Reveal>
             <div className="mt-9 border-t border-border">

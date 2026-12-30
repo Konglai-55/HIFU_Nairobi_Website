@@ -129,7 +129,7 @@ export default function AdminDashboard() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="flex size-10 items-center justify-center rounded-xl bg-white/10"><Activity className="size-5" /></span>
-            <div><p className="font-serif font-bold">HIFU Nairobi</p><p className="text-[10px] uppercase tracking-[.2em] text-white/45">Operations</p></div>
+            <div><p className="font-serif font-bold">Nairobi HIFU Treatment Centre</p><p className="text-[10px] uppercase tracking-[.2em] text-white/45">Operations</p></div>
           </div>
           <button onClick={() => setMobileNav(false)} className="rounded-lg p-2 text-white/60 hover:bg-white/10 lg:hidden" aria-label="Close navigation"><X className="size-5" /></button>
         </div>

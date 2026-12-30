@@ -1,13 +1,17 @@
-import { Analytics } from '@vercel/analytics/next'
+import { CLINIC_NAME, SITE_URL } from '@/lib/contact'
 import type { Metadata, Viewport } from 'next'
 import WhatsAppFloatingButton from '@/components/whatsapp-floating-button'
 import SiteAnalytics from '@/components/site-analytics'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'HIFU Nairobi | Fibroids, Adenomyosis & CZF Care',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${CLINIC_NAME} | Fibroids, Adenomyosis & CZF Care`,
+    template: `%s | ${CLINIC_NAME}`,
+  },
   description: 'Non-invasive, uterus-preserving HIFU care for uterine fibroids and adenomyosis, plus CZF focused ultrasound care for selected cervical conditions in Nairobi.',
-  generator: 'v0.app',
+  applicationName: CLINIC_NAME,
 }
 
 export const viewport: Viewport = {
@@ -22,15 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <head>
-        <link rel="dns-prefetch" href="//yiyuan.cn-nb1.rains3.com" />
-        <link rel="preconnect" href="https://yiyuan.cn-nb1.rains3.com" crossOrigin="anonymous" />
-      </head>
       <body className="font-sans antialiased">
         {children}
         <WhatsAppFloatingButton />
         <SiteAnalytics />
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

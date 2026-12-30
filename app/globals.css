@@ -246,7 +246,7 @@
 .reveal-d4.is-visible { animation-delay: 0.28s; }
 .reveal-d5.is-visible { animation-delay: 0.35s; }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   html {
     scroll-behavior: auto;
   }

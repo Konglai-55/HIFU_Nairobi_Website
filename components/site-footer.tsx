@@ -1,13 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react'
+import CopyrightYear from './copyright-year'
 import SocialLinks from './social-links'
-import { CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
+import { CLINIC_ADDRESS, MAP_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
 import { assetUrl } from '@/lib/assets'
 
 const links = [
   ['Home', '/'], ['About', '/about'], ['Services', '/services'], ['News', '/news'],
-  ['Doctors', '/doctors'], ['FAQS', '/faqs'], ['Contact', '/contact'],
+  ['Doctors', '/doctors'], ['FAQs', '/faqs'], ['Contact', '/contact'],
 ]
 
 export default function SiteFooter() {
@@ -29,7 +30,7 @@ export default function SiteFooter() {
       <div className="relative mx-auto max-w-7xl px-6 pb-28 pt-12 md:pb-24 md:pt-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_0.95fr]">
           <div className="max-w-md">
-            <Image src={assetUrl('/brand/hifu-nairobi-logo.png')} alt="HIFU Nairobi" width={180} height={72} className="h-12 w-auto object-contain" />
+            <Image src={assetUrl('/brand/hifu-nairobi-logo.png')} alt="Nairobi HIFU Treatment Centre" width={180} height={72} className="h-12 w-auto object-contain" />
             <p className="mt-5 text-[15px] leading-7 text-[var(--background)]/78">Non-invasive HIFU care for uterine fibroids and adenomyosis, with CZF focused ultrasound for selected cervical conditions.</p>
             <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand-peach)] px-5 text-sm font-bold text-[var(--primary-foreground)] transition hover:-translate-y-0.5 hover:bg-[var(--brand-peach-soft)]">
               Book a consultation <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -48,7 +49,7 @@ export default function SiteFooter() {
             <div className="mt-5 space-y-4 text-[15px] text-[var(--background)]/78">
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-3 transition-colors hover:text-[var(--brand-peach)]"><MessageCircle className="h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden />WhatsApp {CONTACT_PHONE_DISPLAY}</a>
               <a href="mailto:info@nairobihifucentre.com" className="flex items-center gap-3 transition-colors hover:text-[var(--brand-peach)]"><Mail className="h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden />info@nairobihifucentre.com</a>
-              <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden /><span>Landmark Plaza, Nairobi</span></p>
+              <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden /><a href={MAP_URL} target="_blank" rel="noreferrer" className="hover:text-[var(--brand-peach)] hover:underline">{CLINIC_ADDRESS}</a></p>
             </div>
           </div>
         </div>
@@ -56,10 +57,10 @@ export default function SiteFooter() {
         <SocialLinks className="mt-10 border-t border-[var(--background)]/14 pt-7" />
 
         <div className="mt-12 flex flex-col gap-3 border-t border-[var(--background)]/20 pt-6 text-sm text-[var(--background)]/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Nairobi HIFU Treatment Centre. All rights reserved.</p>
+          <p>&copy; <CopyrightYear initialYear={new Date().getUTCFullYear()} /> Nairobi HIFU Treatment Centre. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/privacy" className="transition-colors hover:text-[var(--brand-peach)]">Privacy notice</Link>
-            <p>Private, respectful and centred around your care.</p>
+            <Link href="/terms" className="transition-colors hover:text-[var(--brand-peach)]">Terms of Service</Link>
           </div>
         </div>
       </div>

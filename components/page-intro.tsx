@@ -95,7 +95,7 @@ export default function PageIntro({
           <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/70 to-transparent md:hidden" aria-hidden />
           <div className="absolute bottom-6 left-6 right-6 rounded-xl border border-white/35 bg-[var(--brand-navy)]/76 px-5 py-4 text-white shadow-2xl backdrop-blur-md md:bottom-8 md:left-auto md:right-8 md:max-w-sm">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/65">
-              HIFU Nairobi
+              Nairobi HIFU Treatment Centre
             </p>
             <p className="mt-1 font-serif text-lg font-bold">You deserve to feel heard.</p>
           </div>

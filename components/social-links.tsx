@@ -68,8 +68,8 @@ export default function SocialLinks({ className = '' }: { className?: string }) 
             href={href}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Follow HIFU Nairobi on ${label}`}
-            title={label}
+            aria-label={`Follow Nairobi HIFU Treatment Centre on ${label}`}
+            title={`Nairobi HIFU Treatment Centre on ${label}`}
             className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/8 text-white/82 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--brand-peach)] hover:bg-[var(--brand-peach)] hover:text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-peach)]"
           >
             <Icon className="h-[18px] w-[18px]" aria-hidden />

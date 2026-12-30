@@ -20,6 +20,7 @@ export type AppointmentRecord = {
   createdAt: string
   updatedAt: string
   status: AppointmentStatus
+  consentAt?: string
   firstName: string
   lastName: string
   phone: string
@@ -82,6 +83,7 @@ export async function createAppointment(input: AppointmentInput) {
     createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
     status: 'new',
+    consentAt: now.toISOString(),
     ...values,
     adminNote: '',
     history: [{ status: 'new', at: now.toISOString() }],
@@ -116,7 +118,7 @@ export async function updateAppointment(input: {
   const storageKey = cleanText(input.storageKey, 500)
   const status = cleanText(input.status, 20) as AppointmentStatus
   const adminNote = cleanText(input.adminNote, 2000)
-  if (!storageKey.startsWith('appointments/') || !storageKey.endsWith('.json.enc')) {
+  if (!/^appointments\/\d{4}\/\d{2}\/\d{2}\/\d+-[a-f0-9-]+\.json\.enc$/.test(storageKey)) {
     throw new Error('Invalid appointment key')
   }
   if (!APPOINTMENT_STATUSES.includes(status)) throw new Error('Invalid appointment status')

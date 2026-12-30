@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { ArrowLeft, CalendarDays, UserRound } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import Reveal from '@/components/reveal'
 import SiteFooter from '@/components/site-footer'
-import { getNewsArticle, newsArticles } from '@/lib/news'
+import { getNewsArticle, newsArticles, newsDate } from '@/lib/news'
 import { assetUrl } from '@/lib/assets'
 
 type ArticlePageProps = {
@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   if (!article) return {}
 
   return {
-    title: `${article.title} | HIFU Nairobi`,
+    title: article.title,
+    alternates: { canonical: `/news/${slug}` },
     description: article.excerpt,
   }
 }
@@ -35,7 +36,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params
   const article = getNewsArticle(slug)
 
-  if (!article || article.kind === 'external') notFound()
+  if (!article) notFound()
+  if (article.kind === 'external' && article.externalUrl) redirect(article.externalUrl)
 
   return (
     <>
@@ -69,12 +71,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <UserRound className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
                     By {article.author}
                   </span>
-                  {article.date && (
-                    <span className="inline-flex items-center gap-2">
-                      <CalendarDays className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
-                      {article.date}
-                    </span>
-                  )}
+                  <span className="inline-flex items-center gap-2">
+                    <CalendarDays className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
+                    <time dateTime={article.date}>{newsDate(article)}</time>
+                  </span>
                 </div>
               </Reveal>
             </div>

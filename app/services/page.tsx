@@ -8,7 +8,8 @@ import CzfSection from '@/components/czf-section'
 import ClinicalResearchSection from '@/components/clinical-research-section'
 
 export const metadata: Metadata = {
-  title: 'HIFU Services | HIFU Nairobi',
+  alternates: { canonical: '/services' },
+  title: 'HIFU Services',
   description: 'Explore HIFU treatment for uterine fibroids and adenomyosis, plus CZF focused ultrasound care for selected cervical conditions in Nairobi.',
 }
 

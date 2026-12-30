@@ -1,62 +1,46 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/navbar'
-import SiteFooter from '@/components/site-footer'
+import SiteNotice from '@/components/site-notice'
 
 export const metadata: Metadata = {
-  title: 'Privacy Notice | HIFU Nairobi',
-  description: 'How Nairobi HIFU handles appointment requests and anonymous website usage data.',
+  alternates: { canonical: '/privacy' },
+  title: 'Privacy Notice',
+  description: 'How Nairobi HIFU Treatment Centre handles appointment requests and anonymous website usage data.',
 }
 
 const sections = [
   {
     title: 'Appointment information',
-    text: 'When you request an appointment, we collect the contact and service details you provide so our care team can respond, assess the appropriate next step and manage your request.',
+    text: 'If you choose to request an appointment online, we ask for your name, phone number, email and the service you want. We use them to contact you and organise your visit. You can leave the scheduling note blank. Please keep medical reports, identification numbers and payment details out of this form.',
   },
   {
     title: 'How it is protected',
-    text: 'Appointment records are encrypted before they are written to private object storage. Access to the administration area is restricted and protected by a secure server-side session.',
+    text: 'Our website is hosted on a server outside Kenya. With your consent, your request is sent over an encrypted connection and encrypted before storage on the server. Staff sign in to manage appointments. You can call us instead if you prefer to arrange your visit by phone.',
   },
   {
     title: 'Website statistics',
-    text: 'We record page paths, a random anonymous visitor identifier, device category and referral domain to understand website usage. We do not add names, contact details, medical messages or IP addresses to these analytics records. Browser Do Not Track is respected.',
+    text: 'We use a random identifier stored in your browser, page paths, device category and referral domain to count visits. Appointment answers and IP addresses are excluded from those statistics. You can clear the identifier in your browser. We respect the Do Not Track setting. Our web server may log network addresses to run and protect this site.',
   },
   {
     title: 'Sharing and retention',
-    text: 'Information is used by authorised Nairobi HIFU personnel for care coordination and website operations. Records should be retained only for as long as needed for those purposes and applicable clinical or legal obligations.',
+    text: 'Information is used by authorised Nairobi HIFU Treatment Centre personnel for care coordination and website operations. Our hosting provider supplies the infrastructure. Access to records is limited to authorised personnel. Encrypted daily backup copies are kept for 30 days. Contact us to ask about the retention period for your appointment information.',
+  },
+  {
+    title: 'Maps, video and messaging',
+    text: 'Google Maps and YouTube may receive your IP address and browser details when embedded content loads. If you follow a link to WhatsApp or another social platform, its own privacy policy applies.',
   },
   {
     title: 'Your choices',
-    text: 'You may contact us to ask about, correct or request deletion of information submitted through this website, subject to any applicable record-keeping obligations.',
+    text: 'You can ask to see or correct your information, withdraw your consent, object to processing or request deletion. Please quote your booking reference when contacting us. We may need to check your identity and keep records where required. You can raise a concern with the Office of the Data Protection Commissioner in Kenya.',
   },
 ]
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[var(--brand-cream)]">
-      <Navbar />
-      <section className="px-6 pb-20 pt-36 md:pt-44">
-        <div className="mx-auto max-w-4xl">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#b85f3d]">Your information</span>
-          <h1 className="page-title mt-4 text-4xl font-bold text-[var(--brand-navy)] md:text-6xl">Privacy Notice</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            We collect only what is needed to respond to appointment requests and improve the website, with extra safeguards for health-related information.
-          </p>
-          <div className="mt-12 grid gap-5">
-            {sections.map((section) => (
-              <article key={section.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-                <h2 className="text-xl font-bold text-[var(--brand-navy)]">{section.title}</h2>
-                <p className="mt-3 leading-7 text-slate-600">{section.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 rounded-2xl bg-[var(--brand-navy)] p-7 text-white">
-            <h2 className="text-xl font-bold">Privacy enquiries</h2>
-            <p className="mt-2 text-white/75">Email info@nairobihifucentre.com or call +254 778 930 100.</p>
-            <p className="mt-4 text-sm text-white/60">Last updated: 28 July 2026</p>
-          </div>
-        </div>
-      </section>
-      <SiteFooter />
-    </main>
+    <SiteNotice
+      eyebrow="Your information"
+      title="Privacy Notice"
+      intro="This notice explains how Nairobi HIFU Treatment Centre handles appointment requests and website visits."
+      sections={sections}
+    />
   )
 }

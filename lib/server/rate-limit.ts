@@ -7,6 +7,11 @@ export function checkRateLimit(scope: string, identity: string, limit: number, w
   const store = stores.get(scope) ?? new Map<string, Entry>()
   stores.set(scope, store)
 
+  if (store.size >= 1000) {
+    for (const [key, entry] of store) {
+      if (entry.resetAt <= now) store.delete(key)
+    }
+  }
   const current = store.get(identity)
   if (!current || current.resetAt <= now) {
     store.set(identity, { count: 1, resetAt: now + windowMs })
