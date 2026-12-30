@@ -112,9 +112,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               ) : (
                 <Reveal variant="scale">
                   <figure>
-                    <div className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-muted shadow-[0_20px_55px_rgba(43,76,113,0.13)]">
+                    <div className="relative aspect-[40/21] overflow-hidden rounded-2xl bg-muted shadow-[0_20px_55px_rgba(43,76,113,0.13)]">
                       <Image
-                    src={assetUrl(article.image)}
+                        src={assetUrl(article.image)}
                         alt={article.imageAlt}
                         fill
                         priority

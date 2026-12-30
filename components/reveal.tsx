@@ -32,24 +32,26 @@ export default function Reveal({
 }: RevealProps) {
   const Tag = (as ?? 'div') as ElementType
   const ref = useRef<HTMLElement | null>(null)
-  const [visible, setVisible] = useState(false)
+  // Render readable HTML even on slow connections or when a script is blocked.
+  const [visible, setVisible] = useState<boolean | null>(null)
 
   useEffect(() => {
     const node = ref.current
-    if (!node) return
+    if (!node || !('IntersectionObserver' in window)) return
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setVisible(true)
+            // Content already on screen at hydration should not fade out and back in.
+            setVisible((previous) => previous === null ? null : true)
             if (once) observer.unobserve(entry.target)
-          } else if (!once) {
+          } else {
             setVisible(false)
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -10% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     )
 
     observer.observe(node)
@@ -61,7 +63,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`${variantClass[variant]} ${delayClass} ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      className={`${visible === null ? '' : variantClass[variant]} ${delayClass} ${visible ? 'is-visible' : ''} ${className}`.trim()}
     >
       {children}
     </Tag>

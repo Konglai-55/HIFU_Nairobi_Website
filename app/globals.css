@@ -320,6 +320,11 @@
   55% { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
 }
 
+/* Keep the floating action clear of the appointment fields while typing. */
+body:has(#contact form:focus-within) .whatsapp-fab-enter {
+  display: none;
+}
+
 .whatsapp-fab-enter {
   animation: whatsapp-fab-enter 780ms cubic-bezier(0.2, 0.9, 0.22, 1.15) 320ms both;
 }

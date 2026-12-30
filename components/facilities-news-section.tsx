@@ -40,21 +40,22 @@ export default function FacilitiesNewsSection() {
             {...newsLink(featured)}
             className="group grid overflow-hidden rounded-[1.75rem] border border-border/70 bg-card shadow-[0_16px_48px_rgba(43,76,113,0.1)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(43,76,113,0.16)] lg:grid-cols-[1.08fr_0.92fr]"
           >
-            <div className="relative min-h-[320px] overflow-hidden lg:min-h-[510px]">
-              <Image
-                src={assetUrl(featured.image)}
-                alt={featured.imageAlt}
-                fill
-                className="object-cover transition duration-700 group-hover:scale-[1.025]"
-                sizes="(max-width: 1024px) 100vw, 55vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-navy)]/35 via-transparent to-transparent" aria-hidden />
-              <span className="absolute left-5 top-5 rounded-full border border-white/45 bg-[var(--brand-navy)]/72 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md md:left-7 md:top-7">
-                {featured.category}
-              </span>
+            <div className="self-center lg:pl-8">
+              <div className="relative aspect-[40/21] overflow-hidden lg:rounded-2xl">
+                <Image
+                  src={assetUrl(featured.image)}
+                  alt={featured.imageAlt}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+            <div className="flex flex-col justify-center p-6 md:p-9 lg:px-10">
+              <span className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-blue)]">
+                {featured.category}
+              </span>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-2">
                   <CalendarDays className="h-4 w-4 text-[var(--brand-blue)]" aria-hidden />
@@ -96,7 +97,7 @@ export default function FacilitiesNewsSection() {
                   >
                     <div className="relative aspect-video overflow-hidden bg-[var(--brand-navy)]">
                       <Image
-                      src={assetUrl(article.image)}
+                        src={assetUrl(article.image)}
                         alt={article.imageAlt}
                         fill
                         unoptimized={article.kind === 'video'}
