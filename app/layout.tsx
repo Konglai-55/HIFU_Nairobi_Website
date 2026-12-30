@@ -1,5 +1,7 @@
+import { assetUrl } from '@/lib/assets'
 import { CLINIC_NAME, SITE_URL } from '@/lib/contact'
 import type { Metadata, Viewport } from 'next'
+import { preconnect } from 'react-dom'
 import WhatsAppFloatingButton from '@/components/whatsapp-floating-button'
 import SiteAnalytics from '@/components/site-analytics'
 import './globals.css'
@@ -24,6 +26,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const assetOrigin = new URL(assetUrl('/'), SITE_URL).origin
+  if (assetOrigin !== SITE_URL) preconnect(assetOrigin)
+
   return (
     <html lang="en" className="bg-background">
       <body className="font-sans antialiased">
