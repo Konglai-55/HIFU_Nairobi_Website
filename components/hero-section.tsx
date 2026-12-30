@@ -54,6 +54,7 @@ export default function HeroSection() {
               </Link>
               <Link
                 href="/about"
+                prefetch={false}
                 className="inline-flex items-center justify-center rounded-lg border border-[var(--brand-blue)]/25 bg-white/90 px-6 py-3.5 text-[15px] font-bold text-[var(--brand-blue)] backdrop-blur-sm transition-colors hover:bg-[var(--brand-surface)]"
               >
                 Learn about our centre

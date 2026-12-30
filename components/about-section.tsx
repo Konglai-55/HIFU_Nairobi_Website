@@ -35,7 +35,7 @@ export default function AboutSection() {
                 </Reveal>
               ))}
             </div>
-            <Reveal delay={4}><Link href="/about" className="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[var(--brand-blue)] underline decoration-[var(--brand-peach)] decoration-2 underline-offset-8 hover:text-[var(--brand-navy)]">Discover our story and values <span aria-hidden>→</span></Link></Reveal>
+            <Reveal delay={4}><Link href="/about" prefetch={false} className="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[var(--brand-blue)] underline decoration-[var(--brand-peach)] decoration-2 underline-offset-8 hover:text-[var(--brand-navy)]">Discover our story and values <span aria-hidden>→</span></Link></Reveal>
           </div>
         </div>
       </div>

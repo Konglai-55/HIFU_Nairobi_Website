@@ -40,7 +40,7 @@ export default function SiteFooter() {
           <div>
             <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-[var(--brand-peach)]">Explore</p>
             <nav aria-label="Footer navigation" className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3">
-              {links.map(([label, href]) => <Link key={label} href={href} className="text-[15px] font-semibold text-[var(--background)]/78 transition-colors hover:text-[var(--brand-peach)]">{label}</Link>)}
+              {links.map(([label, href]) => <Link key={label} href={href} prefetch={false} className="text-[15px] font-semibold text-[var(--background)]/78 transition-colors hover:text-[var(--brand-peach)]">{label}</Link>)}
             </nav>
           </div>
 
@@ -59,8 +59,8 @@ export default function SiteFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-[var(--background)]/20 pt-6 text-sm text-[var(--background)]/65 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; <CopyrightYear initialYear={new Date().getUTCFullYear()} /> Nairobi HIFU Treatment Centre. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href="/privacy" className="transition-colors hover:text-[var(--brand-peach)]">Privacy notice</Link>
-            <Link href="/terms" className="transition-colors hover:text-[var(--brand-peach)]">Terms of Service</Link>
+            <Link href="/privacy" prefetch={false} className="transition-colors hover:text-[var(--brand-peach)]">Privacy notice</Link>
+            <Link href="/terms" prefetch={false} className="transition-colors hover:text-[var(--brand-peach)]">Terms of Service</Link>
           </div>
         </div>
       </div>
