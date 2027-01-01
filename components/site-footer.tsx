@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
 import CopyrightYear from './copyright-year'
 import SocialLinks from './social-links'
-import { CLINIC_ADDRESS, MAP_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
+import { CONTACT_EMAIL, HOURS, CLINIC_ADDRESS, MAP_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
 import { assetUrl } from '@/lib/assets'
 
 const links = [
@@ -48,8 +48,14 @@ export default function SiteFooter() {
             <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-[var(--brand-peach)]">Contact</p>
             <div className="mt-5 space-y-4 text-[15px] text-[var(--background)]/78">
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-3 transition-colors hover:text-[var(--brand-peach)]"><MessageCircle className="h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden />WhatsApp {CONTACT_PHONE_DISPLAY}</a>
-              <a href="mailto:info@nairobihifucentre.com" className="flex items-center gap-3 transition-colors hover:text-[var(--brand-peach)]"><Mail className="h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden />info@nairobihifucentre.com</a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 transition-colors hover:text-[var(--brand-peach)]"><Mail className="h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden />{CONTACT_EMAIL}</a>
               <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden /><a href={MAP_URL} target="_blank" rel="noreferrer" className="hover:text-[var(--brand-peach)] hover:underline">{CLINIC_ADDRESS}</a></p>
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-peach)]" aria-hidden />
+                <div>{HOURS.map(({ label, opens, closes }) => (
+                  <p key={label}>{label}: {opens} – {closes}</p>
+                ))}</div>
+              </div>
             </div>
           </div>
         </div>

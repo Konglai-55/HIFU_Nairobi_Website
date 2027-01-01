@@ -34,7 +34,7 @@ function YouTubeIcon({ className }: SocialIconProps) {
   )
 }
 
-const socialLinks = [
+export const socialLinks = [
   {
     label: 'TikTok',
     href: 'https://www.tiktok.com/@nairobihifu?is_from_webapp=1&sender_device=pc',

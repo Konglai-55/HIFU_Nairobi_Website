@@ -1,3 +1,4 @@
+import ClinicSchema from '@/components/clinic-schema'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
@@ -148,6 +149,7 @@ export const metadata: Metadata = {
 export default function FaqsPage() {
   return (
     <>
+      <ClinicSchema page="faqs" />
       <Navbar />
       <main>
         <PageIntro eyebrow="Common Questions" title="A safe place for every question on your mind." description="Learn what HIFU involves, how suitability is assessed and what you can expect—clearly explained, without overwhelming medical language." note="There is no such thing as a small question when it concerns your health." primaryLabel="Ask our care team" />

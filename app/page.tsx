@@ -1,4 +1,4 @@
-import { CLINIC_NAME, CONTACT_PHONE_E164, SITE_URL, STREET_ADDRESS } from '@/lib/contact'
+import ClinicSchema from '@/components/clinic-schema'
 import Link from 'next/link'
 import Navbar from '@/components/navbar'
 import HeroSection from '@/components/hero-section'
@@ -15,24 +15,10 @@ const pathways = [
 
 export const metadata = { alternates: { canonical: '/' } }
 
-const clinic = {
-  '@context': 'https://schema.org',
-  '@type': 'MedicalClinic',
-  name: CLINIC_NAME,
-  url: SITE_URL,
-  telephone: `+${CONTACT_PHONE_E164}`,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: STREET_ADDRESS,
-    addressLocality: 'Nairobi',
-    addressCountry: 'KE',
-  },
-}
-
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinic) }} />
+      <ClinicSchema page="home" />
       <Navbar />
       <main>
         <HeroSection />

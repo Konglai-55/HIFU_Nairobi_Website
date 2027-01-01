@@ -1,3 +1,9 @@
+export const CONTACT_EMAIL = 'info@nairobihifucentre.com'
+export const HOURS = [
+  { label: 'Mon – Fri', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
+  { label: 'Saturday', dayOfWeek: ['Saturday'], opens: '09:00', closes: '13:00' },
+]
+
 export const CONTACT_PHONE_DISPLAY = '+254 778 930 100'
 export const CONTACT_PHONE_E164 = '254778930100'
 

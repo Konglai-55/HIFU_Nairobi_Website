@@ -1,3 +1,4 @@
+import ClinicSchema from '@/components/clinic-schema'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -40,6 +41,7 @@ const values = [
 export default function AboutPage() {
   return (
     <main className="bg-background">
+      <ClinicSchema page="about" />
       <Navbar />
 
       <PageIntro

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { MessageCircle } from 'lucide-react'
 import { FormEvent, useState } from 'react'
 import Reveal from './reveal'
-import { CLINIC_ADDRESS, MAP_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
+import { CONTACT_EMAIL, HOURS, CLINIC_ADDRESS, MAP_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
 
 export default function ContactFooter() {
   const [formState, setFormState] = useState<{
@@ -93,7 +93,7 @@ export default function ContactFooter() {
                   </div>
                   <div>
                     <p className="text-[13px] text-white/75 uppercase tracking-wider">Email</p>
-                    <a href="mailto:info@nairobihifucentre.com" className="font-medium text-white transition-colors hover:text-orange-200">info@nairobihifucentre.com</a>
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-white transition-colors hover:text-orange-200">{CONTACT_EMAIL}</a>
                   </div>
                 </div>
 
@@ -113,8 +113,9 @@ export default function ContactFooter() {
                   </div>
                   <div>
                     <p className="text-[13px] text-white/75 uppercase tracking-wider">Working Hours</p>
-                    <p className="text-white font-medium">Mon – Fri: 8:00 AM – 5:00 PM</p>
-                    <p className="text-white/78 text-[15px]">Saturday: 9:00 AM – 1:00 PM</p>
+                    {HOURS.map(({ label, opens, closes }) => (
+                      <p key={label} className="text-white font-medium">{label}: {opens} – {closes}</p>
+                    ))}
                   </div>
                 </div>
               </div>

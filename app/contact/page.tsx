@@ -1,3 +1,4 @@
+import ClinicSchema from '@/components/clinic-schema'
 import type { Metadata } from 'next'
 import Navbar from '@/components/navbar'
 import SiteFooter from '@/components/site-footer'
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  return <><Navbar /><main><PageIntro eyebrow="Contact Us" title="Start with a private, caring conversation." description="Share what has been on your mind. Our patient care team will listen, answer your questions and help you arrange the right next step." note="Your questions are welcome, and your privacy is always respected." primaryLabel="Chat with our care team on WhatsApp" primaryHref={WHATSAPP_URL} /><ContactFooter /></main><SiteFooter /></>
+  return <><ClinicSchema page="contact" /><Navbar /><main><PageIntro eyebrow="Contact Us" title="Start with a private, caring conversation." description="Share what has been on your mind. Our patient care team will listen, answer your questions and help you arrange the right next step." note="Your questions are welcome, and your privacy is always respected." primaryLabel="Chat with our care team on WhatsApp" primaryHref={WHATSAPP_URL} /><ContactFooter /></main><SiteFooter /></>
 }

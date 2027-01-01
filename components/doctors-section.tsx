@@ -1,3 +1,4 @@
+import ClinicSchema from '@/components/clinic-schema'
 import Image from 'next/image'
 import { Award } from 'lucide-react'
 import DoctorProfileCard, { type DoctorProfile } from './doctor-profile-card'
@@ -53,6 +54,7 @@ const staff = [
 export default function DoctorsSection() {
   return (
     <>
+      <ClinicSchema page="doctors" doctors={doctorsByDisplayOrder} />
       <section className="bg-[var(--brand-surface)] px-5 py-20 md:px-6 md:py-24">
         <div className="mx-auto max-w-7xl">
           <Reveal>

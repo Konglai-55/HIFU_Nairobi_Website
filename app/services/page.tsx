@@ -1,3 +1,4 @@
+import ClinicSchema from '@/components/clinic-schema'
 import type { Metadata } from 'next'
 import Navbar from '@/components/navbar'
 import TreatmentSection from '@/components/treatment-section'
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <ClinicSchema page="services" />
       <Navbar />
       <main>
         <PageIntro
