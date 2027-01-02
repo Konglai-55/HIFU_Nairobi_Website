@@ -6,6 +6,7 @@ import { ArrowRight, CalendarDays, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 
 export type DoctorProfile = {
+  id: string
   name: string
   qualification: string
   bio: string
@@ -19,10 +20,10 @@ type DoctorProfileCardProps = {
 
 export default function DoctorProfileCard({ doctor, priority = false }: DoctorProfileCardProps) {
   const [expanded, setExpanded] = useState(false)
-  const profileId = `profile-${doctor.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+  const profileId = `profile-${doctor.id}`
 
   return (
-    <article className="group overflow-hidden rounded-[2rem] border border-[var(--brand-blue)]/15 bg-card shadow-[0_16px_42px_rgba(43,76,113,0.08)] transition duration-500 hover:-translate-y-1 hover:border-[var(--brand-peach)]/55 hover:shadow-[0_26px_65px_rgba(43,76,113,0.15)] focus-within:border-[var(--brand-peach)]/55 focus-within:ring-2 focus-within:ring-[var(--brand-peach)]/55 focus-within:ring-offset-4">
+    <article id={doctor.id} className="group scroll-mt-24 overflow-hidden rounded-[2rem] border border-[var(--brand-blue)]/15 bg-card shadow-[0_16px_42px_rgba(43,76,113,0.08)] transition duration-500 hover:-translate-y-1 hover:border-[var(--brand-peach)]/55 hover:shadow-[0_26px_65px_rgba(43,76,113,0.15)] focus-within:border-[var(--brand-peach)]/55 focus-within:ring-2 focus-within:ring-[var(--brand-peach)]/55 focus-within:ring-offset-4">
       <div className="grid md:grid-cols-[minmax(17rem,0.78fr)_minmax(0,1.22fr)]">
         <div className="relative min-h-[22rem] overflow-hidden bg-[var(--brand-cream)] sm:min-h-[25rem] md:min-h-[29rem]">
           <Image

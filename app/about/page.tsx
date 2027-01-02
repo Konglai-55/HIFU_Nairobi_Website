@@ -6,7 +6,7 @@ import Navbar from '@/components/navbar'
 import Reveal from '@/components/reveal'
 import SiteFooter from '@/components/site-footer'
 import PageIntro from '@/components/page-intro'
-import { STREET_ADDRESS, MAP_EMBED, MAP_URL } from '@/lib/contact'
+import { STREET_ADDRESS, MAP_EMBED, DIRECTIONS_URL } from '@/lib/contact'
 import { assetUrl } from '@/lib/assets'
 
 export const metadata: Metadata = {
@@ -130,8 +130,8 @@ export default function AboutPage() {
             {STREET_ADDRESS}<br />Nairobi, Kenya
           </address>
           <p className="mt-3 leading-7 text-muted-foreground">Landmark Plaza is opposite The Nairobi Hospital. You’ll find our centre on the first floor.</p>
-          <a href={MAP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-bold text-[var(--brand-blue)] underline underline-offset-4">
-            Open in Google Maps <span aria-hidden>↗</span>
+          <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-bold text-[var(--brand-blue)] underline underline-offset-4">
+            Get directions to Landmark Plaza <span aria-hidden>↗</span>
           </a>
         </div>
         <iframe title="Map of Landmark Plaza on Argwings Kodhek Road in Nairobi" src={MAP_EMBED}

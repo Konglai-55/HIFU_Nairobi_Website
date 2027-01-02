@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { MessageCircle } from 'lucide-react'
 import { FormEvent, useState } from 'react'
 import Reveal from './reveal'
-import { CONTACT_EMAIL, HOURS, CLINIC_ADDRESS, MAP_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
+import { CONTACT_EMAIL, HOURS, CLINIC_ADDRESS, MAP_URL, DIRECTIONS_URL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/contact'
 
 export default function ContactFooter() {
   const [formState, setFormState] = useState<{
@@ -104,6 +104,7 @@ export default function ContactFooter() {
                   <div>
                     <p className="text-[13px] text-white/75 uppercase tracking-wider">Location</p>
                     <a className="font-medium text-white hover:underline" href={MAP_URL} target="_blank" rel="noreferrer">{CLINIC_ADDRESS}</a>
+                    <a className="mt-2 block font-medium text-orange-200 underline underline-offset-4 hover:text-white" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">Get directions to Landmark Plaza <span aria-hidden>↗</span></a>
                   </div>
                 </div>
 

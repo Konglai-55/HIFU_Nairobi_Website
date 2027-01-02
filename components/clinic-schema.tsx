@@ -1,5 +1,6 @@
 import { assetUrl } from '@/lib/assets'
-import { CLINIC_NAME, CONTACT_EMAIL, CONTACT_PHONE_E164, HOURS, MAP_URL, SITE_URL, STREET_ADDRESS } from '@/lib/contact'
+import { BUILDING, CLINIC_NAME, CONTACT_EMAIL, CONTACT_PHONE_E164, FLOOR, HOURS, MAP_URL, SITE_URL, STREET_ADDRESS } from '@/lib/contact'
+import type { DoctorProfile } from './doctor-profile-card'
 import { socialLinks } from './social-links'
 import logo from './clinic-logo.png'
 
@@ -32,6 +33,8 @@ const clinic = {
     addressCountry: 'KE',
   },
   hasMap: MAP_URL,
+  floorLevel: FLOOR,
+  containedInPlace: { '@type': 'Place', name: BUILDING, hasMap: MAP_URL },
   medicalSpecialty: specialty,
   openingHoursSpecification: HOURS.map(({ dayOfWeek, opens, closes }) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes,
@@ -40,8 +43,9 @@ const clinic = {
 }
 
 type Props =
-  | { page: 'home' | 'contact' | 'about' | 'services' | 'faqs' }
-  | { page: 'doctors'; doctors: { name: string; qualification: string }[] }
+  | { page: 'home' | 'contact' | 'about' | 'services' }
+  | { page: 'doctors'; doctors: DoctorProfile[] }
+  | { page: 'faqs'; faqs: { question: string; answer: string }[] }
 
 function structuredData(props: Props) {
   const { page } = props
@@ -60,17 +64,36 @@ function structuredData(props: Props) {
         name: 'Our Doctors',
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: props.doctors.map(({ name, qualification }, index) => ({
+          itemListElement: props.doctors.map(({ id, name, image, qualification, bio }, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            item: { '@type': 'Person', name, description: qualification, affiliation: { '@id': clinic['@id'] } },
+            item: {
+              '@type': ['Person', 'IndividualPhysician', 'Physician'],
+              '@id': `${url}#${id}`,
+              url: `${url}#${id}`,
+              name,
+              image: new URL(image, SITE_URL).href,
+              jobTitle: 'HIFU Specialist',
+              description: `${qualification}. ${bio}`,
+              affiliation: { '@id': clinic['@id'] },
+            },
           })),
         },
       }
     case 'services':
       return { ...webPage, '@type': 'MedicalWebPage', name: 'HIFU Services', mainEntity: treatments }
     case 'faqs':
-      return { ...webPage, '@type': 'MedicalWebPage', name: 'HIFU FAQs', about: treatments }
+      return {
+        ...webPage,
+        '@type': ['FAQPage', 'MedicalWebPage'],
+        name: 'HIFU FAQs',
+        about: treatments,
+        mainEntity: props.faqs.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      }
   }
 }
 

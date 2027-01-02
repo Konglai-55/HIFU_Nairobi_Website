@@ -1,6 +1,6 @@
 import ClinicSchema from '@/components/clinic-schema'
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/navbar'
 import SiteFooter from '@/components/site-footer'
@@ -9,6 +9,12 @@ import PageIntro from '@/components/page-intro'
 type Faq = {
   question: string
   answer: ReactNode
+}
+
+function answerText(node: ReactNode): string {
+  return Children.toArray(node).map(child =>
+    isValidElement<{ children?: ReactNode }>(child) ? answerText(child.props.children) : String(child)
+  ).join(' ').replace(/\s+/g, ' ').trim()
 }
 
 const BenefitList = ({ children }: { children: ReactNode }) => (
@@ -149,7 +155,7 @@ export const metadata: Metadata = {
 export default function FaqsPage() {
   return (
     <>
-      <ClinicSchema page="faqs" />
+      <ClinicSchema page="faqs" faqs={faqs.map(({ question, answer }) => ({ question, answer: answerText(answer) }))} />
       <Navbar />
       <main>
         <PageIntro eyebrow="Common Questions" title="A safe place for every question on your mind." description="Learn what HIFU involves, how suitability is assessed and what you can expect—clearly explained, without overwhelming medical language." note="There is no such thing as a small question when it concerns your health." primaryLabel="Ask our care team" />

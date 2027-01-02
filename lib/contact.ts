@@ -12,8 +12,12 @@ export const WHATSAPP_URL =
 
 export const SITE_URL = 'https://www.nairobihifucentre.com'
 export const CLINIC_NAME = 'Nairobi HIFU Treatment Centre'
-export const STREET_ADDRESS = 'Landmark Plaza, 1st Floor, Argwings Kodhek Road'
+export const BUILDING = 'Landmark Plaza'
+export const FLOOR = '1st Floor'
+const road = 'Argwings Kodhek Road'
+export const STREET_ADDRESS = `${BUILDING}, ${FLOOR}, ${road}`
 export const CLINIC_ADDRESS = `${STREET_ADDRESS}, Nairobi, Kenya`
-const mapQuery = encodeURIComponent('Landmark Plaza, Argwings Kodhek Road, Nairobi, Kenya')
+const mapQuery = encodeURIComponent(`${BUILDING}, ${road}, Nairobi, Kenya`)
 export const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`
 export const MAP_EMBED = `https://www.google.com/maps?q=${mapQuery}&hl=en&output=embed`
